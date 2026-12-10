@@ -44,13 +44,17 @@ def validate(line: str) -> str:
 
 
 def write_entry(line: str, path: str = OUTPUT_PATH) -> str:
-    """Validate the line and write it (with a trailing newline) to path."""
+    """Validate the line and write it (no trailing newline) to path.
+
+    The file holds exactly the validated line, so its character count
+    is the count the gate weighs.
+    """
     text = validate(line)
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text + "\n")
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
     # The file must stay readable by the grader: plain 0644.
     os.chmod(path, 0o644)
     return text
